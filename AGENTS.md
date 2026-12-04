@@ -20,4 +20,4 @@ Use these topic docs:
 - [Historical performance measurements](docs/performance-history.md)
 - [Open findings](TODO.md)
 
-The roadmap, [docs/roadmap.md](docs/roadmap.md), holds all current and future work; its Status is the resume point.
+The roadmap, [docs/roadmap.md](docs/roadmap.md), holds current and future work.

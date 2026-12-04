@@ -10,7 +10,7 @@ The implementation does not query `hw.perflevel*` sysctls.
 
 RAM uses Mach VM statistics, `hw.memsize`, and the host page size.
 Swap usage and `kern.memorystatus_vm_pressure_level` are cached for five seconds.
-These are public system interfaces. Per-process access limits are described in [process ranking](processes.md).
+Per-process access limits are described in [process ranking](processes.md).
 
 ## GPU
 
@@ -30,7 +30,7 @@ Keep those observations in mind when comparing polling tools. They have not been
 
 Totals sum 64-bit `if_data64` byte counters for all `en*` interfaces from the per-interface `IFMIB_IFDATA` MIB. `NET_RT_IFLIST2` truncates byte counters to 32 bits on macOS 27.
 Metadata uses SystemConfiguration's active IPv4 `PrimaryInterface`, so the displayed interface need not account for all aggregate traffic.
-IP, SSID, MAC, and link flags come from `getifaddrs` and refresh about every fifteen seconds. Link speed uses the 64-bit baudrate.
+IP, MAC, and link flags come from `getifaddrs`; SSID and display name come from SystemConfiguration. These details refresh about every fifteen seconds. Link speed uses the 64-bit interface MIB baudrate.
 Initial rate samples, counter resets, and invalid elapsed times produce zero rates.
 Session totals do the same while the stored counter is zero: the first sample, the sample after a cleared session, and the sample after a counter resets to zero are baselines.
 The reader makes no external network requests.

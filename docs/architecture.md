@@ -1,7 +1,7 @@
 # Architecture
 
-[Package.swift](../Package.swift) separates four targets: the unsafe macOS boundary `mactopPlatform`, typed readers in `mactopCore`, AppKit executable `mactop`, and headless `mactopBench`.
-The core depends on the platform target. Both executables depend on the core. There are no package dependencies.
+[Package.swift](../Package.swift) separates four runtime targets: the unsafe macOS boundary `mactopPlatform`, typed readers in `mactopCore`, AppKit executable `mactop`, and headless `mactopBench`.
+The core depends on the platform target. Both executables depend on the core. There are no external package dependencies.
 [MactopFormat.swift](../Sources/mactop/Core/MactopFormat.swift) provides string formatting for both executables.
 
 ## Source map

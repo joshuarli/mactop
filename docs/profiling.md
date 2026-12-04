@@ -35,14 +35,14 @@ The columns have these meanings:
 | `wall_ms` | Measured window including sleeps | Run-loop window |
 | `cpu_ms` | Benchmark-thread user + system CPU around each read, from Mach `thread_info` | Process thread CPU from `TASK_THREAD_TIMES_INFO` across the measured window |
 | `cpu_ms/tick` | CPU divided by completed reads | CPU divided by estimated ticks |
-| `peak_live_allocs` | Maximum sampled live-block increase over post-warm-up baseline | Endpoint increase only |
-| `peak_live_bytes` | Maximum sampled live-byte increase over baseline | Endpoint increase only |
-| `peak_reserved` | Maximum sampled allocator-reserved increase over baseline | Endpoint increase only |
-| `peak_footprint` | Maximum sampled physical-footprint increase over baseline | Endpoint increase only |
+| `peak_live_allocs` | Maximum sampled live-block increase over post-warm-up baseline | Same |
+| `peak_live_bytes` | Maximum sampled live-byte increase over baseline | Same |
+| `peak_reserved` | Maximum sampled allocator-reserved increase over baseline | Same |
+| `peak_footprint` | Maximum sampled physical-footprint increase over baseline | Same |
 
 Memory snapshots use `malloc_zone_statistics` and Mach `TASK_VM_INFO`.
-They measure live state, not total malloc calls. Reader snapshots taken after reads can also miss transient peaks within a read.
-Thread CPU omits work on NetworkStatistics callback queues. Compare CPU only within the same scenario and configuration.
+They measure live state, not total malloc calls. Reader snapshots are taken after reads, coordinator snapshots after run-loop slices. Either sampler can miss transient peaks.
+Reader-scenario CPU is measured on the benchmark thread and omits other queues, including NetworkStatistics callbacks. Compare CPU only within the same scenario and configuration.
 `total_wall` spans parent launch of all eight children through their completion, including warm-up and startup but excluding the build.
 
 GPU reports summed wall-clock phase durations and counts. Phase time is not CPU time.
