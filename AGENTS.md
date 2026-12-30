@@ -18,6 +18,6 @@ Use these topic docs:
 - [Process ranking and access limits](docs/processes.md)
 - [Benchmark procedure and output](docs/profiling.md)
 - [Historical performance measurements](docs/performance-history.md)
-- [Open findings](TODO.md)
+- [Open findings](work/tickets)
 
 The roadmap, [docs/roadmap.md](docs/roadmap.md), holds current and future work.
